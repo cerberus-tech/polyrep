@@ -21,6 +21,13 @@ if ! command -v golangci-lint >/dev/null 2>&1; then
 fi
 golangci-lint run ./...
 
+echo "==> pre-push: govulncheck"
+if ! command -v govulncheck >/dev/null 2>&1; then
+  echo "govulncheck not found; installing..."
+  go install golang.org/x/vuln/cmd/govulncheck@latest
+fi
+govulncheck ./...
+
 echo "==> pre-push: go test -race"
 go test -race ./...
 

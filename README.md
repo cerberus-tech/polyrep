@@ -212,11 +212,12 @@ polyrep is intentionally small. It is a portfolio-quality reference for the core
 
 ```bash
 make hooks   # enable versioned git hooks (.githooks/)
-make check   # fmt + lint + race tests
+make check   # fmt + lint + govulncheck + race tests
 make test    # go test -race -cover ./...
 make build   # bin/polyrep
 make demo    # graph + build + rebuild on examples/workspace
 make lint    # go vet + golangci-lint
+make vuln    # govulncheck ./...
 ```
 
 Git hooks (after `make hooks`):
@@ -225,9 +226,9 @@ Git hooks (after `make hooks`):
 | --- | --- |
 | `pre-commit` | staged `*.go` only: `gofmt`, file length (≤200), `go vet`, `golangci-lint` |
 | `commit-msg` | [Conventional Commits](https://www.conventionalcommits.org/) (`feat: …`, `fix(scope): …`, …) |
-| `pre-push` | full tree: file length, `go vet`, `golangci-lint`, `go test -race ./...` |
+| `pre-push` | full tree: file length, `go vet`, `golangci-lint`, `govulncheck`, `go test -race ./...` |
 
-Lint config lives in [`.golangci.yml`](.golangci.yml). Every Go file under the module (except `examples/`) must stay at **≤200 lines** — enforced by [`scripts/check-file-length.sh`](scripts/check-file-length.sh) via `make lint`. CI mirrors the same checks in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+Lint config lives in [`.golangci.yml`](.golangci.yml). Every Go file under the module (except `examples/`) must stay at **≤200 lines** — enforced by [`scripts/check-file-length.sh`](scripts/check-file-length.sh) via `make lint`. CI runs the same gates plus a dedicated `vuln` job (`govulncheck`) in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Roadmap
 
