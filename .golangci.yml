@@ -1,0 +1,33 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck
+    - errorlint
+    - gocritic
+    - misspell
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    errcheck:
+      # Writing to CLI/log writers mid-flight is not actionable; keep errcheck for
+      # Close/Remove/Rename and other I/O that can corrupt state.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (*github.com/cerberustech/polyrep/internal/logstream.LineWriter).Write
+        - (*github.com/cerberustech/polyrep/internal/logstream.LineWriter).Close
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

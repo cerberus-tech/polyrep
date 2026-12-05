@@ -1,0 +1,9 @@
+{
+  "name": "@polyrep/web",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Example React-style frontend. The demo build uses a tiny Node bundler so no npm install is required.",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

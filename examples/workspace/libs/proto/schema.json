@@ -1,0 +1,11 @@
+{
+  "service": "greeter",
+  "version": 1,
+  "messages": {
+    "HelloRequest": { "name": "string" },
+    "HelloReply": { "message": "string" }
+  },
+  "endpoints": {
+    "hello": { "method": "GET", "path": "/hello", "returns": "HelloReply" }
+  }
+}

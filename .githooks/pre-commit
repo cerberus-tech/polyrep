@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Lint staged Go files only (gofmt, file length, go vet, golangci-lint).
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+export PATH="$(go env GOPATH)/bin:${PATH:-}"
+
+mapfile -t staged < <(
+  git diff --cached --name-only --diff-filter=ACM -- '*.go' \
+    | grep -v '^examples/' \
+    || true
+)
+
+if ((${#staged[@]} == 0)); then
+  echo "==> pre-commit: no staged Go files, skipping"
+  exit 0
+fi
+
+echo "==> pre-commit: gofmt (staged)"
+unformatted="$(gofmt -s -l "${staged[@]}")"
+if [[ -n "$unformatted" ]]; then
+  echo "gofmt needed on:"
+  echo "$unformatted"
+  echo "Run: make fmt && git add -u"
+  exit 1
+fi
+
+echo "==> pre-commit: file length (staged)"
+./scripts/check-file-length.sh "${staged[@]}"
+
+mapfile -t pkgs < <(
+  printf '%s\n' "${staged[@]}" \
+    | xargs -n1 dirname \
+    | sort -u \
+    | while IFS= read -r d; do
+        [[ "$d" == "." ]] && echo "./..." || echo "./$d"
+      done
+)
+
+echo "==> pre-commit: go vet (staged packages)"
+go vet "${pkgs[@]}"
+
+echo "==> pre-commit: golangci-lint (staged packages)"
+if ! command -v golangci-lint >/dev/null 2>&1; then
+  echo "golangci-lint not found. Install with:"
+  echo "  curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b \$(go env GOPATH)/bin"
+  exit 1
+fi
+golangci-lint run "${pkgs[@]}"
+
+echo "==> pre-commit: ok"

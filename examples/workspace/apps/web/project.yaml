@@ -1,0 +1,14 @@
+name: web
+language: javascript
+tags: [frontend]
+dependsOn: [ui-kit, proto]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      node build.js
+    inputs: ["src/**", "index.html", "build.js", "package.json"]
+    outputs: ["dist/**"]
+  lint:
+    command: node --check build.js && node --check src/app.js
+    inputs: ["**/*.js"]

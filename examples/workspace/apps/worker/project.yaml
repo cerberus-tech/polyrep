@@ -1,0 +1,21 @@
+name: worker
+language: python
+tags: [backend]
+dependsOn: [py-utils, proto]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      python3 -m compileall -q -d dist .
+      cp main.py dist/
+      cp "$POLYREP_ROOT/libs/py-utils/dist/greet.py" dist/greet.py
+      cp "$POLYREP_ROOT/libs/proto/dist/constants.py" dist/constants.py
+      echo built > dist/stamp
+    inputs: ["**/*.py"]
+    outputs: ["dist/**"]
+  test:
+    command: python3 -c "import main; print(main.handle('worker'))"
+    inputs: ["**/*.py"]
+  lint:
+    command: python3 -m py_compile main.py
+    inputs: ["**/*.py"]

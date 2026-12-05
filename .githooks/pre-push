@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Heavier checks before every push: race tests + lint.
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+export PATH="$(go env GOPATH)/bin:${PATH:-}"
+
+echo "==> pre-push: file length"
+./scripts/check-file-length.sh
+
+echo "==> pre-push: go vet"
+go vet ./...
+
+echo "==> pre-push: golangci-lint"
+if ! command -v golangci-lint >/dev/null 2>&1; then
+  echo "golangci-lint not found. Install with:"
+  echo "  curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b \$(go env GOPATH)/bin"
+  exit 1
+fi
+golangci-lint run ./...
+
+echo "==> pre-push: go test -race"
+go test -race ./...
+
+echo "==> pre-push: ok"

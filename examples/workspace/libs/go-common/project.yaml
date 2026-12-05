@@ -1,0 +1,18 @@
+name: go-common
+language: go
+tags: [backend]
+dependsOn: [proto]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      go test ./...
+      echo ok > dist/stamp
+    inputs: ["**/*.go", "go.mod"]
+    outputs: ["dist/**"]
+  test:
+    command: go test ./...
+    inputs: ["**/*.go", "go.mod"]
+  lint:
+    command: go vet ./...
+    inputs: ["**/*.go", "go.mod"]

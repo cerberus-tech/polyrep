@@ -1,0 +1,14 @@
+name: ui-kit
+language: javascript
+tags: [frontend]
+dependsOn: [proto]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      node build.js
+    inputs: ["**/*.js", "**/*.css"]
+    outputs: ["dist/**"]
+  lint:
+    command: node --check button.js && node --check build.js
+    inputs: ["**/*.js"]

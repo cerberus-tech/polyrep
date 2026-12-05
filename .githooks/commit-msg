@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Enforce Conventional Commits on the commit message subject.
+# Spec: https://www.conventionalcommits.org/en/v1.0.0/
+set -euo pipefail
+
+msg_file="${1:?commit-msg hook requires the message file path}"
+subject="$(sed -n '1p' "$msg_file" | tr -d '\r')"
+
+# Allow merges, reverts, and fixup/squash workflow commits.
+case "$subject" in
+  Merge\ *|Revert\ *|fixup\!\ *|squash\!\ *)
+    exit 0
+    ;;
+esac
+
+# type(optional-scope)!?: description
+# type: feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert
+pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?(!)?: .+'
+
+if [[ "$subject" =~ $pattern ]]; then
+  exit 0
+fi
+
+cat >&2 <<'EOF'
+error: commit message must follow Conventional Commits
+
+  <type>[optional scope][optional !]: <description>
+
+  types: feat fix docs style refactor perf test build ci chore revert
+
+  examples:
+    feat: add affected reverse BFS
+    fix(cache): reject unsafe archive paths
+    docs(readme): document file-length lint
+    feat!: drop Go 1.21 support
+
+EOF
+exit 1

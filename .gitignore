@@ -1,0 +1,35 @@
+# Built binaries
+/bin/
+/polyrep
+*.exe
+*.test
+*.out
+
+# Coverage / profiling
+coverage.out
+*.coverprofile
+cpu.prof
+mem.prof
+
+# polyrep local cache (anywhere in the tree)
+.polyrep/
+
+# Build outputs from the example workspace (and any future projects)
+dist/
+node_modules/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,26 @@
+version: 1
+projects:
+  - apps/*
+  - libs/*
+
+cache:
+  dir: .polyrep/cache
+  enabled: true
+
+# Shared inputs hashed into every task. Changing either invalidates the cache.
+globalInputs:
+  - go.work
+  - package-lock.json
+
+globalEnv:
+  - CI
+
+parallelism: 0 # 0 = NumCPU()
+
+pipeline:
+  build:
+    dependsOn: ["^build"]
+    outputs: ["dist/**"]
+  test:
+    dependsOn: ["build"]
+  lint: {}

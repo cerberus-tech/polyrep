@@ -1,0 +1,10 @@
+name: proto
+language: shell
+tags: [shared]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      node gen.js
+    inputs: ["schema.json", "gen.js"]
+    outputs: ["dist/**"]

@@ -1,0 +1,18 @@
+name: api
+language: go
+tags: [backend]
+dependsOn: [go-common, proto]
+tasks:
+  build:
+    command: |
+      mkdir -p dist
+      go build -o dist/api .
+    inputs: ["**/*.go", "go.mod"]
+    outputs: ["dist/**"]
+    env: ["GOOS", "GOARCH"]
+  test:
+    command: go test ./...
+    inputs: ["**/*.go", "go.mod"]
+  lint:
+    command: go vet ./...
+    inputs: ["**/*.go", "go.mod"]

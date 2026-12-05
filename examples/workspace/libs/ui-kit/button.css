@@ -1,0 +1,14 @@
+.ui-kit-button {
+  appearance: none;
+  border: 1px solid #1a1a1a;
+  background: #f7f3ea;
+  color: #1a1a1a;
+  padding: 0.6rem 1.1rem;
+  font: 600 0.95rem/1.2 "IBM Plex Sans", system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.ui-kit-button:hover {
+  background: #1a1a1a;
+  color: #f7f3ea;
+}
